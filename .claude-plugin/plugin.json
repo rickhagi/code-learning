@@ -1,0 +1,6 @@
+{
+  "name": "code-learning",
+  "version": "0.1.0",
+  "description": "プロジェクトのソースコードを、物語のように概要から詳細へ読み解き(read)、クイズで理解の穴を見つける(quiz)学習用プラグイン",
+  "author": { "name": "Riku" }
+}

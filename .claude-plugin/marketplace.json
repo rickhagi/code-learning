@@ -1,0 +1,11 @@
+{
+  "name": "rickhagi",
+  "owner": { "name": "Riku" },
+  "plugins": [
+    {
+      "name": "code-learning",
+      "source": "./",
+      "description": "プロジェクトのソースコードを、物語のように概要から詳細へ読み解き(read)、クイズで理解の穴を見つける(quiz)学習用プラグイン"
+    }
+  ]
+}
