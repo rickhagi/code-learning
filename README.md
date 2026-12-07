@@ -59,3 +59,7 @@ The plugin's instructions are written in Japanese, and Claude replies in the lan
 
 - Claude Code
 - Git 2.29 or later (this repository uses the SHA-256 object format)
+
+## License
+
+[MIT](LICENSE)

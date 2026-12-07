@@ -55,3 +55,7 @@
 
 - Claude Code
 - Git 2.29 以降(このリポジトリは SHA-256 形式のため)
+
+## ライセンス
+
+[MIT](LICENSE)
