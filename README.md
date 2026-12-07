@@ -1,19 +1,61 @@
 # code-learning
 
-プロジェクトのソースコードを学ぶためのプラグイン。
+English | [日本語](README.ja.md)
 
-- `/code-learning:read` — 1つの操作を物語のように、概要から詳細へ、クイズを出しながら一緒に読む
-- `/code-learning:quiz` — 物語に沿ってクイズを出し、理解の穴を見つけて復習予定を記録する
-- `/code-learning:map` — 全体マップ(HTML)を作る
-- `/code-learning:pause` — 中断してノートを残し、次回続きから始める
-- `/code-learning:focus` / `level` / `refresh` — 重点 / 経験レベル / プロファイル全体を選び直す
-- `/code-learning:help` — 使い方と今の学習状況を表示する
+A Claude Code plugin for learning a codebase. Read the code like a story, from overview to detail, and quiz yourself to find the gaps in your understanding.
 
-学習ファイルはプロジェクトの `.claude/` に作られる(プロファイル、クイズの記録、ノート)。`.gitignore` に `.claude/code-learning*` と `.claude/code-quiz-journal.md` を足すのがおすすめ。
+Instead of handing you answers, it asks you to think first: you form a hypothesis, answer a short quiz, and only then see the explanation. The gap between what you expected and what the code actually does is where the learning happens.
 
-## インストール(Claude Code)
+## Install
 
 ```
 /plugin marketplace add rickhagi/code-learning
 /plugin install code-learning@rickhagi
 ```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/code-learning:read` | Read one operation (e.g. "from clicking Login to the next screen") as a story: first the main characters (entry point and key parts), then each scene in order, with a quiz before every explanation |
+| `/code-learning:quiz` | Quiz yourself along the same story, find gaps in your understanding, and schedule spaced reviews (1 → 3 → 7 → 14 days) |
+| `/code-learning:map` | Create a one-page HTML map of the whole project |
+| `/code-learning:pause` | Stop for now and save a learning note so you can resume next time (saying "let's stop here" also works) |
+| `/code-learning:focus` | Change which areas you focus on (UI, API, data storage, ...) |
+| `/code-learning:level` | Update which technologies you are already familiar with |
+| `/code-learning:refresh` | Re-detect the tech stack and redo the project profile |
+| `/code-learning:help` | Show how to use the plugin and your current learning status |
+
+Suggested flow for a new project: `map` → `read` → `quiz`.
+
+## How it works
+
+- **Story order.** Both `read` and `quiz` follow a single operation from start to finish. Overview questions come first (where is the entry point, what does this part do), then detail questions in the order things happen. Each step briefly recaps what just happened, so you always know where you are in the story.
+- **Adaptive difficulty.** `quiz` raises the difficulty after two correct answers in a row and lowers it after two misses. Difficulty and mastery are saved per area, so the next session picks up where you left off.
+- **Hints before answers.** A wrong answer gets up to three hints (concept → narrowing down → fill in the blank) before the answer is shown.
+- **Links to code.** Every location is shown as a clickable `file:line (function)` link.
+- **Resume anytime.** Unfinished sessions are saved as HTML notes, and the next session offers to continue.
+
+## Files it creates
+
+All files are created inside your project's `.claude/` folder, and only after you allow it:
+
+- `.claude/code-learning-profile.md` — tech stack, your experience level, current focus
+- `.claude/code-quiz-journal.md` — mastery per area and the review schedule
+- `.claude/code-learning/notes/` — learning notes and project maps (self-contained HTML)
+
+The plugin never modifies your source code. Adding these to `.gitignore` is recommended:
+
+```
+.claude/code-learning*
+.claude/code-quiz-journal.md
+```
+
+## Language
+
+The plugin's instructions are written in Japanese, and Claude replies in the language you use.
+
+## Requirements
+
+- Claude Code
+- Git 2.29 or later (this repository uses the SHA-256 object format)
