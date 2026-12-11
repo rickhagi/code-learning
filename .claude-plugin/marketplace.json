@@ -6,6 +6,11 @@
       "name": "code-learning",
       "source": "./",
       "description": "プロジェクトのソースコードを、物語のように概要から詳細へ読み解き(read)、クイズで理解の穴を見つける(quiz)学習用プラグイン"
+    },
+    {
+      "name": "session-sync",
+      "source": { "source": "github", "repo": "rickhagi/session-sync" },
+      "description": "実行中の他の Claude Code セッションの状況を聞いて、1つにまとめる"
     }
   ]
 }
